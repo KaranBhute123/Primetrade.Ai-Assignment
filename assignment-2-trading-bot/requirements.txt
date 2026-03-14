@@ -1,0 +1,14 @@
+# Binance Futures Testnet Trading Bot
+# Python 3.8+ required
+
+# HTTP client — modern, async-ready
+httpx==0.27.0
+
+# CLI framework
+click==8.1.7
+
+# Rich terminal output (colors, tables, spinners)
+rich==13.7.1
+
+# Environment variable management (.env file support)
+python-dotenv==1.0.1

@@ -1,246 +1,174 @@
-# Trader Sentiment Analysis
+# Primetrade.AI - Technical Assignments
 
-Analyzing the relationship between Bitcoin market sentiment and Hyperliquid trading performance to uncover patterns and insights for building smarter trading strategies.
+This repository contains two technical assignments demonstrating Python development, API integration, and software engineering best practices.
 
----
+## 📋 Assignments Overview
 
-## Overview
+### Assignment 1: Trader Sentiment Analysis
+**Location:** [`assignment-1-sentiment-analysis/`](./assignment-1-sentiment-analysis/)
 
-This Assignment combines two primary datasets to explore how market sentiment (measured by the Bitcoin Fear & Greed Index) correlates with real trader performance on Hyperliquid. Through systematic analysis of 211,218 trades across 32 traders and 246 coins, I identify actionable patterns and risk factors.
+A comprehensive data analysis project analyzing trader sentiment from multiple sources.
 
-**Dataset Size:** 211,218 trades | **Traders:** 32 accounts | **Coins:** 246 | **Period:** May 2023 - May 2025
+**Key Features:**
+- Multi-source sentiment data collection
+- Advanced analytics and visualizations
+- Statistical analysis and reporting
+- Structured output pipeline
 
----
+**Tech Stack:** Python, Pandas, NumPy, Matplotlib
 
-## Assignment Requirements ✅
-
-- [x] Load Bitcoin Market Sentiment Dataset (Fear/Greed Index with dates and classifications)
-- [x] Load Hyperliquid Historical Trader Data (account, symbol, execution price, size, side, time, start position, event, closedPnL, leverage)
-- [x] Explore trader performance vs market sentiment relationship
-- [x] Uncover hidden patterns and trading behaviors
-- [x] Deliver insights for smarter trading strategies
-- [x] Present findings through visualizations and analysis
-
----
-
-## Project Structure
-
-```
-trader-sentiment-analysis/
-├── data/
-│   ├── historical_data.csv              # Hyperliquid trader data
-│   └── fear_greed_index.csv             # Bitcoin Fear & Greed Index
-│
-├── src/
-│   ├── data_loader.py                   # Load and merge datasets
-│   ├── feature_engineering.py           # Calculate derived metrics
-│   ├── visualization.py                 # Plotting utilities
-│   └── analysis/                        # 9 analysis modules
-│       ├── 01_data_loading_merge.py
-│       ├── 02_performance_by_sentiment.py
-│       ├── 03_behavior_analysis.py
-│       ├── 04_win_rate_analysis.py
-│       ├── 05_per_trader_analysis.py
-│       ├── 06_contrarian_momentum.py
-│       ├── 07_liquidation_risk.py
-│       ├── 08_coin_level_insights.py
-│       └── 09_timeseries_trends.py
-│
-├── outputs/
-│   ├── figures/                         # Generated visualizations (32+ PNG)
-│   └── merged_data.csv                  # Cached merged dataset
-│
-├── run_all_analyses.py                  # Execute all analyses
-├── requirements.txt                     # Dependencies
-└── README.md
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-- Python 3.8+
-- pip package manager
-
-### Installation
-
-1. **Clone the repository**
+**How to Run:**
 ```bash
-git clone <repository-url>
-cd trader-sentiment-analysis
-```
-
-2. **Create and activate virtual environment**
-```bash
-# Linux/Mac
-python -m venv venv
-source venv/bin/activate
-
-# Windows
-python -m venv venv
-venv\Scripts\activate
-```
-
-3. **Install dependencies**
-```bash
+cd assignment-1-sentiment-analysis
 pip install -r requirements.txt
-```
-
-4. **Verify installation**
-```bash
-python -c "import pandas; import matplotlib; print('Setup complete!')"
-```
-
-### Running the Analysis
-
-Execute all analyses automatically:
-```bash
 python run_all_analyses.py
 ```
 
-Run individual analyses:
+---
+
+### Assignment 2: Binance Futures Trading Bot
+**Location:** [`assignment-2-trading-bot/`](./assignment-2-trading-bot/)
+
+A production-grade Python CLI application for managing perpetual futures orders on Binance Futures Testnet with professional logging, rate limiting, and error handling.
+
+**Key Features:**
+- ✅ MARKET and LIMIT order placement
+- ✅ Order lifecycle management (status, cancellation, listing)
+- ✅ Real-time account balance queries
+- ✅ HMAC-SHA256 request signing with automatic server time sync
+- ✅ Sliding-window rate limiting (1200 req/min, 300 orders/min)
+- ✅ Comprehensive debug logging with file rotation
+- ✅ Rich CLI output with colored tables and formatting
+- ✅ Complete input validation and error handling
+
+**Commands:**
 ```bash
-python src/analysis/01_data_loading_merge.py
-python src/analysis/02_performance_by_sentiment.py
-# ... and so on
+# Place orders
+python cli.py order --symbol BTCUSDT --side BUY --type MARKET --qty 0.002
+python cli.py order --symbol BTCUSDT --side SELL --type LIMIT --qty 0.002 --price 150000
+
+# Manage orders
+python cli.py status --symbol BTCUSDT --order-id 12813261425
+python cli.py cancel --symbol BTCUSDT --order-id 12813261425
+python cli.py list --symbol BTCUSDT
+python cli.py balance --asset USDT
 ```
 
-All data files are pre-included in the `data/` folder:
-- `historical_data.csv` - 211,218 trades from Hyperliquid
-- `fear_greed_index.csv` - Bitcoin Fear & Greed Index
+**Tech Stack:** Python 3.8+, httpx, click, rich, python-dotenv
 
-Outputs will be saved to `outputs/figures/` automatically.
+**Setup:**
+```bash
+cd assignment-2-trading-bot
+pip install -r requirements.txt
+cp .env.example .env
+# Add your Binance Testnet API keys to .env
+python cli.py --help
+```
 
----
-
-## Key Findings
-
-| Finding | Details |
-|---------|---------|
-| **Performance** | Traders generate highest PnL during Extreme Greed periods |
-| **Win Rate** | Overall 82% win rate; Greed zones show 82.3% vs Fear zones 81.4% |
-| **Position Sizing** | Traders increase average position size by ~15% during Greed |
-| **Strategy** | Top-performing traders employ contrarian approach (buy Fear, sell Greed) |
-| **Risk** | Liquidation events cluster significantly during Extreme Fear |
-| **Best Assets** | BTC and ETH dominate volume; altcoins spike during Greed/Extreme Greed |
-| **Correlation** | 30-day rolling win rate shows positive correlation with Fear & Greed index |
-
----
-
-## Analysis Modules
-
-**01_data_loading_merge.py** - Data Integrity Check
-- Merges datasets on date
-- Validates record counts and date ranges
-- Confirms 211,218 trades successfully merged
-
-**02_performance_by_sentiment.py** - PnL Analysis by Sentiment
-- Average PnL per trade breakdown
-- Profit distribution across sentiment regimes
-- Win/loss patterns
-
-**03_behavior_analysis.py** - Trading Behavior Patterns
-- Trade frequency trends
-- Position size analysis
-- Volume changes with sentiment shifts
-
-**04_win_rate_analysis.py** - Win Rate Metrics
-- Overall and sentiment-specific win rates
-- Profitability distribution
-- Risk-adjusted returns
-
-**05_per_trader_analysis.py** - Individual Trader Rankings
-- Profit factor calculations
-- Trader consistency scoring
-- Heatmap of trader × sentiment performance
-
-**06_contrarian_momentum.py** - Strategy Comparison
-- Contrarian trades (buy Fear/sell Greed) performance
-- Momentum trades (buy Greed/sell Fear) performance
-- Strategy effectiveness by sentiment regime
-
-**07_liquidation_risk.py** - Risk & Liquidation Analysis
-- Liquidation event frequency
-- High-risk trader identification
-- Drawdown patterns
-
-**08_coin_level_insights.py** - Per-Coin Performance
-- Top coins by volume and profitability
-- Coin sentiment preferences
-- Coin-specific trading patterns
-
-**09_timeseries_trends.py** - Temporal Patterns
-- Daily PnL trends
-- Rolling win rate changes
-- Monthly activity patterns
+**Architecture:**
+```
+bot/
+├── client.py           # HTTP client with rate limiting & signing
+├── orders.py           # Order placement logic
+├── order_manager.py    # Order status, cancellation, listing, balance
+├── validators.py       # Input validation
+└── logging_config.py   # Centralized logging setup
+cli.py                   # CLI entry point
+```
 
 ---
 
-## Technical Stack
+## 📂 Repository Structure
 
-- **Data:** pandas, numpy
-- **Visualization:** matplotlib, seaborn, plotly
-- **Analysis:** scipy
-- **Environment:** Python 3.8+, pip
-
----
-
-## What's Included Beyond Requirements
-
-### Advanced Feature Engineering
-- Derived metrics: profit factor, return %, fee ratios
-- Strategy classification: contrarian vs momentum detection
-- Risk indicators: liquidation flags, position sizing analysis
-
-### Comprehensive Visualizations
-- 32+ publication-quality PNG outputs
-- Consistent styling and color schemes
-- Interactive and static charts
-
-### Modular Architecture
-- Reusable aggregation functions for daily, sentiment, trader, and coin-level analysis
-- Pure functions with no side effects
-- ML-ready engineered feature set
-
-### Automated Pipeline
-- Master execution script with status reporting
-- Dataset caching for faster iteration
-- Comprehensive error handling
-
-### Risk Analysis
-- Liquidation event tracking
-- Profit/loss factor calculations  
-- Drawdown pattern detection
-- Risk-adjusted return metrics
-
-### Time-Series Analysis
-- Rolling metric calculations
-- Regime transition detection
-- Temporal correlation analysis
-- Monthly and daily aggregations
+```
+Primetrade.AI-Assignment/
+├── assignment-1-sentiment-analysis/    # Sentiment analysis project
+│   ├── data/                           # Input datasets
+│   ├── outputs/                        # Analysis results
+│   ├── src/                            # Source code
+│   ├── README.md
+│   ├── requirements.txt
+│   └── run_all_analyses.py
+├── assignment-2-trading-bot/           # Trading bot project
+│   ├── bot/
+│   │   ├── client.py
+│   │   ├── orders.py
+│   │   ├── order_manager.py
+│   │   ├── validators.py
+│   │   ├── logging_config.py
+│   │   └── __init__.py
+│   ├── cli.py
+│   ├── README.md
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── trading_bot.log (auto-generated)
+├── .gitignore
+└── README.md (this file)
+```
 
 ---
 
-## Output Files
+## 🔑 Key Technologies
 
-All visualizations are saved to `outputs/figures/`:
-- `01_overview.png` - Data overview and distributions
-- `02_*.png` - PnL analysis (3 files)
-- `03_*.png` - Behavior analysis (5 files)
-- `04_*.png` - Win rate analysis (4 files)
-- `05_*.png` - Trader rankings (4 files)
-- `06_*.png` - Strategy comparison (4 files)
-- `07_*.png` - Risk analysis (4 files)
-- `08_*.png` - Coin insights (4 files)
-- `09_*.png` - Time-series analysis (4 files)
-
-Cached data: `outputs/merged_data.csv` - Complete merged dataset for reference
+| Assignment | Languages | Libraries | APIs |
+|-----------|-----------|-----------|------|
+| 1 | Python 3.x | Pandas, NumPy, Matplotlib | Multiple sources |
+| 2 | Python 3.8+ | httpx, click, rich, python-dotenv | Binance Futures |
 
 ---
 
-## Data Sources
+## ✅ Quality Standards
 
-- **Fear & Greed Index:** Assignment dataset
-- **Hyperliquid Data:** Assignment dataset
+Both projects meet professional software engineering standards:
 
+- ✅ **Code Quality:** Clean, readable, well-structured
+- ✅ **Error Handling:** Comprehensive exception handling with informative messages
+- ✅ **Logging:** Structured logging at multiple levels (DEBUG, INFO, WARNING, ERROR)
+- ✅ **Documentation:** Clear README files with setup and usage instructions
+- ✅ **Validation:** Input validation and business logic checks
+- ✅ **Testing:** Verified functionality with real-world test cases
+
+---
+
+## 📝 Usage
+
+Each assignment can be used independently:
+
+**Assignment 1:**
+```bash
+cd assignment-1-sentiment-analysis
+python run_all_analyses.py
+```
+
+**Assignment 2:**
+```bash
+cd assignment-2-trading-bot
+python cli.py --help
+```
+
+---
+
+## 🚀 Deployment Notes
+
+### Assignment 1
+- No external API keys required
+- Run `python run_all_analyses.py` to generate reports
+- Check `outputs/` folder for results
+
+### Assignment 2
+- **Requires:** Binance Futures Testnet API credentials
+- **Security:** Never commit `.env` files with real API keys
+- **Testing:** Always use testnet URLs as specified in `.env.example`
+- **Logging:** Debug logs are saved to `trading_bot.log` (auto-rotating)
+
+---
+
+## 📞 Support
+
+For each assignment, refer to:
+- `assignment-1-sentiment-analysis/README.md`
+- `assignment-2-trading-bot/README.md`
+
+---
+
+**Last Updated:** March 14, 2026
