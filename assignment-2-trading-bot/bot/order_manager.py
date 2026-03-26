@@ -2,124 +2,103 @@
 
 from typing import Any, Dict, List, Optional
 
-from bot.client import BinanceClient
+from bot.client import OANDAClient
 from bot.logging_config import setup_logger
-from bot.validators import validate_symbol
+from bot.validators import validate_instrument
 
 logger = setup_logger("order_manager")
 
-ORDER_ENDPOINT = "/fapi/v1/order"
-OPEN_ORDERS_EP = "/fapi/v1/openOrders"
-BALANCE_ENDPOINT = "/fapi/v2/balance"
 
+def get_order_status(client: OANDAClient, instrument: str, order_id: int) -> Dict[str, Any]:
+    instrument = validate_instrument(instrument)
+    logger.info("status: %s order_id=%s", instrument, order_id)
 
-def get_order_status(client: BinanceClient, symbol: str, order_id: int) -> Dict[str, Any]:
-    """Retrieve status of a specific order."""
-    symbol = validate_symbol(symbol)
-    logger.info("status: %s orderId=%s", symbol, order_id)
+    account_id = client._account_id
+    endpoint = f"/v3/accounts/{account_id}/orders/{order_id}"
 
-    raw = client.get(
-        ORDER_ENDPOINT,
-        params={"symbol": symbol, "orderId": order_id},
-    )
-
+    raw = client.get(endpoint)
+    order_data = raw.get("order", {})
+    
+    units_val = float(order_data.get("units", 0))
     return {
-        "orderId": raw.get("orderId"),
-        "symbol": raw.get("symbol"),
-        "side": raw.get("side"),
-        "type": raw.get("type") or raw.get("origType"),
-        "status": raw.get("status"),
-        "price": raw.get("price"),
-        "origQty": raw.get("origQty"),
-        "executedQty": raw.get("executedQty"),
-        "avgPrice": raw.get("avgPrice"),
+        "orderID": order_data.get("id"),
+        "instrument": order_data.get("instrument"),
+        "side": "BUY" if units_val > 0 else "SELL",
+        "type": order_data.get("type"),
+        "status": order_data.get("state"),
+        "priceBound": order_data.get("priceBound"),
+        "units": abs(units_val),
     }
 
 
-def cancel_order(client: BinanceClient, symbol: str, order_id: int) -> Dict[str, Any]:
-    """Cancel an open order."""
-    symbol = validate_symbol(symbol)
-    logger.info("cancel: %s orderId=%s", symbol, order_id)
+def cancel_order(client: OANDAClient, instrument: str, order_id: int) -> Dict[str, Any]:
+    instrument = validate_instrument(instrument)
+    logger.info("cancel: %s order_id=%s", instrument, order_id)
 
-    raw = client.delete(
-        ORDER_ENDPOINT,
-        params={"symbol": symbol, "orderId": order_id},
-    )
+    account_id = client._account_id
+    endpoint = f"/v3/accounts/{account_id}/orders/{order_id}/cancel"
 
+    raw = client.delete(endpoint)
+    order_fill_txn = raw.get("orderFillTransaction", {})
+    
     return {
-        "orderId": raw.get("orderId"),
-        "symbol": raw.get("symbol"),
-        "side": raw.get("side"),
-        "type": raw.get("type") or raw.get("origType"),
-        "status": raw.get("status"),
-        "price": raw.get("price"),
-        "origQty": raw.get("origQty"),
-        "executedQty": raw.get("executedQty"),
+        "orderID": order_fill_txn.get("orderID"),
+        "instrument": order_fill_txn.get("instrument"),
+        "status": "CANCELLED",
     }
 
 
-def list_open_orders(client: BinanceClient, symbol: Optional[str] = None) -> List[Dict[str, Any]]:
-    """List all open orders (optionally filtered by symbol)."""
+def list_open_orders(client: OANDAClient, instrument: Optional[str] = None) -> List[Dict[str, Any]]:
     params = {}
-    if symbol:
-        params["symbol"] = validate_symbol(symbol)
-        logger.info("list: %s", params["symbol"])
+    if instrument:
+        params["instrument"] = validate_instrument(instrument)
+        logger.info("list: %s", params["instrument"])
     else:
-        logger.info("list: all symbols")
+        logger.info("list: all instruments")
 
-    raw_list = client.get(OPEN_ORDERS_EP, params=params)
+    account_id = client._account_id
+    endpoint = f"/v3/accounts/{account_id}/orders"
 
-    if not isinstance(raw_list, list):
-        raw_list = [raw_list]
+    raw_list = client.get(endpoint, params=params)
+    orders_data = raw_list.get("orders", [])
+    
+    if not isinstance(orders_data, list):
+        orders_data = [orders_data]
 
-    orders = [
-        {
-            "orderId": o.get("orderId"),
-            "symbol": o.get("symbol"),
-            "side": o.get("side"),
-            "type": o.get("type") or o.get("origType"),
-            "status": o.get("status"),
-            "price": o.get("price"),
-            "origQty": o.get("origQty"),
-            "executedQty": o.get("executedQty"),
-        }
-        for o in raw_list
-    ]
+    orders = []
+    for o in orders_data:
+        units_val = float(o.get("units", 0))
+        orders.append({
+            "orderID": o.get("id"),
+            "instrument": o.get("instrument"),
+            "side": "BUY" if units_val > 0 else "SELL",
+            "type": o.get("type"),
+            "status": o.get("state"),
+            "units": abs(units_val),
+            "priceBound": o.get("priceBound"),
+        })
 
     logger.info("list: %d orders", len(orders))
     return orders
 
 
-def get_account_balance(
-    client: BinanceClient, asset_filter: Optional[str] = None
-) -> List[Dict[str, Any]]:
-    """Get account wallet balances. Filter by asset if provided."""
-    logger.info("balance: %s", asset_filter or "all")
+def get_account_balance(client: OANDAClient) -> List[Dict[str, Any]]:
+    logger.info("balance: account info requested")
 
-    raw_list = client.get(BALANCE_ENDPOINT)
+    account_id = client._account_id
+    endpoint = f"/v3/accounts/{account_id}"
 
-    if not isinstance(raw_list, list):
-        raw_list = [raw_list]
+    raw = client.get(endpoint)
+    account = raw.get("account", {})
+    
+    balances = [{
+        "currency": "USD",
+        "balance": account.get("balance"),
+        "equity": account.get("equity"),
+        "marginUsed": account.get("marginUsed"),
+        "marginAvailable": account.get("marginAvailable"),
+        "unrealizedPL": account.get("unrealizedPL"),
+    }]
 
-    balances = []
-    for item in raw_list:
-        balance = float(item.get("balance", 0))
-        available = float(item.get("availableBalance", 0))
-        asset = item.get("asset", "")
-
-        if asset_filter:
-            if asset.upper() != asset_filter.upper():
-                continue
-        else:
-            if balance == 0 and available == 0:
-                continue
-
-        balances.append({
-            "asset": asset,
-            "total": item.get("balance"),
-            "available": item.get("availableBalance"),
-            "unrealisedProfit": item.get("crossUnPnl"),
-        })
-
-    logger.info("balance: %d assets", len(balances))
+    logger.info("balance: retrieved")
     return balances

@@ -1,0 +1,88 @@
+2026-03-26 11:46:36 | INFO     | cli | balance: account info requested
+2026-03-26 11:46:37 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:46:37 | INFO     | order_manager | balance: account info requested
+2026-03-26 11:46:37 | DEBUG    | client | GET https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001
+2026-03-26 11:46:37 | DEBUG    | client | Response: status=200
+2026-03-26 11:46:37 | INFO     | order_manager | balance: retrieved
+2026-03-26 11:46:37 | DEBUG    | client | HTTP client closed
+2026-03-26 11:46:45 | INFO     | cli | order: EUR_USD BUY MARKET units=100.0 price=None stop=None limit=None duration=None chunks=None tp=None sl=None
+2026-03-26 11:46:46 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:46:46 | INFO     | orders | MARKET order: EUR_USD BUY units=100.0
+2026-03-26 11:46:46 | DEBUG    | client | POST https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001/orders
+2026-03-26 11:46:46 | DEBUG    | client | Payload: {'order': {'type': 'MARKET', 'instrument': 'EUR_USD', 'units': 100.0, 'timeInForce': 'FOK'}}
+2026-03-26 11:46:46 | DEBUG    | client | Response: status=201
+2026-03-26 11:46:46 | DEBUG    | client | HTTP client closed
+2026-03-26 11:46:52 | INFO     | cli | order: EUR_USD SELL LIMIT units=50.0 price=1.16 stop=None limit=None duration=None chunks=None tp=None sl=None
+2026-03-26 11:46:53 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:46:53 | INFO     | orders | LIMIT order: EUR_USD SELL units=50.0 price=1.16
+2026-03-26 11:46:53 | DEBUG    | client | POST https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001/orders
+2026-03-26 11:46:53 | DEBUG    | client | Payload: {'order': {'type': 'LIMIT', 'instrument': 'EUR_USD', 'units': -50.0, 'price': '1.16', 'timeInForce': 'GTC'}}
+2026-03-26 11:46:53 | DEBUG    | client | Response: status=201
+2026-03-26 11:46:53 | DEBUG    | client | HTTP client closed
+2026-03-26 11:47:37 | INFO     | cli | list: instrument=all
+2026-03-26 11:47:37 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:47:37 | INFO     | order_manager | list: all instruments
+2026-03-26 11:47:37 | DEBUG    | client | GET https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001/orders
+2026-03-26 11:47:38 | DEBUG    | client | Response: status=200
+2026-03-26 11:47:38 | INFO     | order_manager | list: 9 orders
+2026-03-26 11:47:38 | DEBUG    | client | HTTP client closed
+2026-03-26 11:47:45 | INFO     | cli | status: EUR_USD order_id=2744
+2026-03-26 11:47:46 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:47:46 | INFO     | order_manager | status: EUR_USD order_id=2744
+2026-03-26 11:47:46 | DEBUG    | client | GET https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001/orders/2744
+2026-03-26 11:47:47 | DEBUG    | client | Response: status=200
+2026-03-26 11:47:47 | DEBUG    | client | HTTP client closed
+2026-03-26 11:47:53 | INFO     | cli | cancel: EUR_USD order_id=2746
+2026-03-26 11:47:54 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:47:54 | INFO     | order_manager | cancel: EUR_USD order_id=2746
+2026-03-26 11:47:54 | DEBUG    | client | DELETE https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001/orders/2746/cancel
+2026-03-26 11:47:55 | DEBUG    | client | Response: status=405
+2026-03-26 11:47:55 | ERROR    | cli | API error: OANDA API error: HTTP method 'DELETE' not allowed for this endpoint.
+2026-03-26 11:47:55 | DEBUG    | client | HTTP client closed
+2026-03-26 11:48:01 | INFO     | cli | history: limit=10
+2026-03-26 11:48:07 | INFO     | cli | stats: trade statistics requested
+2026-03-26 11:48:19 | INFO     | cli | order: EUR_USD BUY STOP-LIMIT units=75.0 price=None stop=1.15 limit=1.148 duration=None chunks=None tp=None sl=None
+2026-03-26 11:48:20 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:48:20 | INFO     | orders | STOP-LIMIT order: EUR_USD BUY units=75.0 stop=1.15 limit=1.148
+2026-03-26 11:48:20 | DEBUG    | client | POST https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001/orders
+2026-03-26 11:48:20 | DEBUG    | client | Payload: {'order': {'type': 'LIMIT', 'instrument': 'EUR_USD', 'units': 75.0, 'price': '1.148', 'priceBound': '1.15', 'timeInForce': 'GTC'}}
+2026-03-26 11:48:20 | DEBUG    | client | Response: status=201
+2026-03-26 11:48:20 | DEBUG    | client | HTTP client closed
+2026-03-26 11:48:26 | INFO     | cli | order: GBP_USD SELL TWAP units=200.0 price=None stop=None limit=None duration=10 chunks=4 tp=None sl=None
+2026-03-26 11:48:27 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:48:27 | INFO     | orders | TWAP order: GBP_USD SELL units=200.0 duration=10 mins chunks=4 chunk_size=50.00 interval=2.50 mins
+2026-03-26 11:48:27 | INFO     | orders | TWAP: Executing chunk 1/4
+2026-03-26 11:48:27 | DEBUG    | client | POST https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001/orders
+2026-03-26 11:48:27 | DEBUG    | client | Payload: {'order': {'type': 'MARKET', 'instrument': 'GBP_USD', 'units': -50, 'timeInForce': 'FOK'}}
+2026-03-26 11:48:28 | DEBUG    | client | Response: status=201
+2026-03-26 11:48:28 | INFO     | orders | TWAP: Schedule for remaining chunks: 3 more at 2.50 minute intervals
+2026-03-26 11:48:28 | DEBUG    | client | HTTP client closed
+2026-03-26 11:48:36 | INFO     | cli | order: USD_JPY BUY MARKET units=150.0 price=None stop=None limit=None duration=None chunks=None tp=None sl=None
+2026-03-26 11:48:36 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:48:36 | INFO     | orders | MARKET order: USD_JPY BUY units=150.0
+2026-03-26 11:48:36 | DEBUG    | client | POST https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001/orders
+2026-03-26 11:48:36 | DEBUG    | client | Payload: {'order': {'type': 'MARKET', 'instrument': 'USD_JPY', 'units': 150.0, 'timeInForce': 'FOK'}}
+2026-03-26 11:48:37 | DEBUG    | client | Response: status=201
+2026-03-26 11:48:37 | DEBUG    | client | HTTP client closed
+2026-03-26 11:48:42 | INFO     | cli | balance: account info requested
+2026-03-26 11:48:43 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:48:43 | INFO     | order_manager | balance: account info requested
+2026-03-26 11:48:43 | DEBUG    | client | GET https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001
+2026-03-26 11:48:43 | DEBUG    | client | Response: status=200
+2026-03-26 11:48:43 | INFO     | order_manager | balance: retrieved
+2026-03-26 11:48:43 | DEBUG    | client | HTTP client closed
+2026-03-26 11:48:49 | INFO     | cli | list: instrument=all
+2026-03-26 11:48:50 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:48:50 | INFO     | order_manager | list: all instruments
+2026-03-26 11:48:50 | DEBUG    | client | GET https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001/orders
+2026-03-26 11:48:50 | DEBUG    | client | Response: status=200
+2026-03-26 11:48:50 | INFO     | order_manager | list: 10 orders
+2026-03-26 11:48:50 | DEBUG    | client | HTTP client closed
+2026-03-26 11:49:01 | INFO     | cli | order: INVALID BUY MARKET units=100.0 price=None stop=None limit=None duration=None chunks=None tp=None sl=None
+2026-03-26 11:49:01 | INFO     | client | OANDAClient initialized. Base URL: https://api-fxpractice.oanda.com | Account: 101-004-35592998-001
+2026-03-26 11:49:01 | INFO     | orders | MARKET order: INVALID BUY units=100.0
+2026-03-26 11:49:01 | DEBUG    | client | POST https://api-fxpractice.oanda.com/v3/accounts/101-004-35592998-001/orders
+2026-03-26 11:49:01 | DEBUG    | client | Payload: {'order': {'type': 'MARKET', 'instrument': 'INVALID', 'units': 100.0, 'timeInForce': 'FOK'}}
+2026-03-26 11:49:02 | DEBUG    | client | Response: status=400
+2026-03-26 11:49:02 | ERROR    | cli | API error: OANDA API error: Invalid value specified for 'order.instrument'
+2026-03-26 11:49:02 | DEBUG    | client | HTTP client closed
